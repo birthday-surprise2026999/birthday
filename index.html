@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Christmas Miracle | Lil Plum</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071426;
+ color:#fff8e9;
+ font-family:Georgia,"Times New Roman",serif;
+ overflow-x:hidden;
+}
+button{cursor:pointer;font-family:inherit}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:20}
+.snowflake{
+ position:fixed;top:-20px;color:white;
+ animation:fall linear infinite;opacity:.8;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) translateX(30px)}
+}
+section{
+ min-height:100vh;
+ padding:80px 20px;
+ display:none;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+}
+section.active{display:flex}
+h1{font-size:clamp(38px,7vw,76px);margin:15px}
+h2{font-size:clamp(28px,5vw,46px)}
+p{line-height:2;max-width:650px;font-size:17px}
+.subtitle{
+ color:#e6c68b;letter-spacing:5px;
+ font-size:12px;text-transform:uppercase
+}
+.gold{color:#e8c47e}
+.btn{
+ background:#a52c42;color:white;border:1px solid #e7bd7b;
+ padding:15px 32px;border-radius:30px;
+ margin:12px;font-size:15px;
+ transition:.3s;
+}
+.btn:hover{transform:scale(1.06);background:#c54a5d}
+.glow{
+ text-shadow:0 0 20px #e8c47e,0 0 50px #a52c42
+}
+.card{
+ background:rgba(255,255,255,.07);
+ border:1px solid rgba(231,195,130,.4);
+ border-radius:20px;padding:30px;
+ max-width:650px;width:100%;
+ backdrop-filter:blur(12px);
+}
+.tree{
+ font-size:100px;cursor:pointer;
+ filter:drop-shadow(0 0 20px #d9b76c);
+ transition:.3s;
+}
+.tree:hover{transform:scale(1.08)}
+.lights{font-size:28px;letter-spacing:10px;margin:15px}
+.gift{
+ font-size:75px;cursor:pointer;
+ animation:bounce 2s infinite;
+}
+@keyframes bounce{
+ 50%{transform:translateY(-12px)}
+}
+.cake{font-size:110px;margin:20px}
+.flame{
+ display:inline-block;
+ font-size:35px;
+ animation:flicker .5s infinite alternate;
+}
+@keyframes flicker{
+ from{transform:scale(.9);opacity:.8}
+ to{transform:scale(1.1);opacity:1}
+}
+.envelope{
+ width:260px;height:170px;
+ background:#f1e4c9;
+ position:relative;
+ margin:40px auto;
+ border-radius:5px;
+ cursor:pointer;
+ box-shadow:0 10px 40px #0008;
+}
+.envelope:before{
+ content:"";
+ position:absolute;top:0;left:0;
+ border-left:130px solid transparent;
+ border-right:130px solid transparent;
+ border-top:100px solid #d7c29e;
+ z-index:2;
+}
+.seal{
+ position:absolute;z-index:3;
+ top:75px;left:105px;
+ background:#713b83;color:#fff;
+ width:50px;height:50px;border-radius:50%;
+ display:grid;place-items:center;
+ font-size:23px;
+}
+.envelope-text{
+ position:absolute;bottom:20px;width:100%;
+ color:#735d49;font-size:15px;
+}
+.letter{
+ display:none;
+ background:#fff8e9;color:#44352d;
+ max-width:720px;width:95%;
+ padding:35px 30px;
+ margin:20px auto;
+ text-align:left;
+ line-height:2.1;
+ border:8px double #d9c69f;
+ border-radius:4px;
+ box-shadow:0 15px 50px #0008;
+}
+.letter.show{display:block;animation:appear 1s}
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.letter h2{text-align:center;font-size:24px}
+.letter p{font-family:Georgia,serif;font-size:15px}
+.letter .sign{text-align:right;color:#80518a}
+.list-item{
+ padding:20px;margin:15px 0;
+ border-bottom:1px solid #b99b6b;
+ cursor:pointer;
+}
+.list-item:hover{color:#e9c477}
+#message{
+ font-size:clamp(22px,4vw,38px);
+ color:#f2d18e;line-height:1.8;
+}
+footer{color:#b9a88b;font-size:12px;margin-top:35px}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+
+<!-- 01 开场 -->
+<section id="s1" class="active">
+ <div class="subtitle">December 25 · A Magical Night</div>
+ <h1 class="glow">A Christmas<br>Miracle</h1>
+ <p>On this special night, Santa has prepared something different.</p >
+ <div class="gift" onclick="go(2)">🎁</div>
+ <p class="gold">A gift is waiting for you, Lil Plum.</p >
+ <button class="btn" onclick="go(2)">Open Your Christmas Gift ✨</button>
+</section>
+
+<!-- 02 圣诞老人来信 -->
+<section id="s2">
+ <div class="subtitle">A Letter From Santa</div>
+ <h2>Dear Lil Plum,</h2>
+ <div class="card">
+ <p>
+Every Christmas, I travel around the world,
+bringing gifts to everyone.</p >
+ <p>
+But this year, I have a very special gift.
+It is not wrapped in paper, nor tied with a ribbon.
+ </p >
+ <p class="gold">
+It is someone who makes this world a little warmer.
+ </p >
+ <p>And that someone is YOU.</p >
+ </div>
+ <button class="btn" onclick="go(3)">Continue the Magic →</button>
+</section>
+
+<!-- 03 圣诞树 -->
+<section id="s3">
+ <div class="subtitle">The Christmas Tree</div>
+ <h2>Light Up Your Christmas</h2>
+ <p>Tap the tree and let the magic begin.</p >
+ <div class="tree" onclick="lightTree()">🎄</div>
+ <div class="lights" id="lights">⚫ ⚫ ⚫ ⚫ ⚫</div>
+ <p id="treeText" class="gold">A little light for a special person.</p >
+ <button class="btn" onclick="go(4)">Next Surprise →</button>
+</section>
+
+<!-- 04 蛋糕 -->
+<section id="s4">
+ <div class="subtitle">Happy Birthday</div>
+ <h2>For Li Yuting</h2>
+ <div class="cake">🎂</div>
+ <div id="flame" class="flame">🕯️</div>
+ <p class="gold">Make a wish, Lil Plum.</p >
+ <button class="btn" onclick="toggleCandle()">Light / Blow Out ✨</button>
+ <p id="cakeText">May every wish find its way to you.</p >
+ <button class="btn" onclick="go(5)">Next Surprise →</button>
+</section>
+
+<!-- 05 生日信 -->
+<section id="s5">
+ <div class="subtitle">A Letter Just For You</div>
+ <h2>To My Dear Lil Plum</h2>
+ <p>A little letter, written with love.</p >
+
+ <div class="envelope" onclick="openLetter()">
+ <div class="seal">🍑</div>
+ <div class="envelope-text">To My Dear Li Yuting</div>
+ </div>
+
+ <p class="gold">Click the seal to open your letter.</p >
+
+ <div class="letter" id="letter">
+ <h2>To My Dear Li Yuting</h2>
+ <div id="letterContent"></div>
+ <p class="sign">With Love ♡</p >
+ </div>
+
+ <button class="btn" onclick="go(6)">Continue →</button>
+</section>
+
+<!-- 06 礼物清单 -->
+<section id="s6">
+ <div class="subtitle">Santa's Special List</div>
+ <h2>Three Precious Gifts</h2>
+ <div class="card">
+  <div class="list-item" onclick="reveal(this,'To her parents: Thank you for bringing such a wonderful soul into this world. ❤️')">
+   🎁 To Her Parents
+  </div>
+  <div class="list-item" onclick="reveal(this,'To her friends: Thank you for sharing laughter, memories and beautiful moments with her. 💌')">
+   🎁 To Her Friends
+  </div>
+  <div class="list-item" onclick="reveal(this,'To the world: May it always be a little brighter because she is here. 🌎')">
+   🎁 To The World
+  </div>
+ </div>
+ <p id="revealText" class="gold"></p >
+ <button class="btn" onclick="go(7)">The Final Gift →</button>
+</section>
+
+<!-- 07 最终祝福 -->
+<section id="s7">
+ <div class="subtitle">December's Miracle</div>
+ <h1 class="glow">Happy Birthday</h1>
+ <h2 class="gold">Lil Plum ♡</h2>
+ <div style="font-size:85px">🎄🎂🎁</div>
+ <p id="message">
+The world is brighter<br>
+because you're in it.
+ </p >
+ <button class="btn" onclick="fireworks()">✨ Celebrate!</button>
+ <p class="gold">祝李钰婷十七岁生日快乐！</p >
+ <footer>Made with love, especially for Lil Plum.</footer>
+</section>
+
+<script>
+// 飘雪
+const snow=document.getElementById('snow');
+for(let i=0;i<65;i++){
+ let f=document.createElement('div');
+ f.className='snowflake';
+ f.innerHTML='❄';
+ f.style.left=Math.random()*100+'%';
+ f.style.animationDuration=(5+Math.random()*9)+'s';
+ f.style.animationDelay=Math.random()*8+'s';
+ f.style.fontSize=(8+Math.random()*13)+'px';
+ snow.appendChild(f);
+}
+
+// 页面切换
+function go(n){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.getElementById('s'+n).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+// 圣诞树
+let treeCount=0;
+function lightTree(){
+ treeCount++;
+ let lights=document.getElementById('lights');
+ lights.innerHTML=Array.from({length:5},(_,i)=>
+ i<Math.min(treeCount,5)?'✨':'⚫').join(' ');
+ if(treeCount>=5){
+ document.getElementById('treeText').innerText=
+ 'The Christmas tree is shining just for you, Lil Plum! 💜';
+ }
+}
+
+// 蜡烛
+let candleOn=true;
+function toggleCandle(){
+ candleOn=!candleOn;
+ document.getElementById('flame').innerText=candleOn?'🕯️':'💨';
+ document.getElementById('cakeText').innerText=
+ candleOn?'Your candle is glowing again!':'May all your wishes come true. ♡';
+}
+
+// 生日信
+const letterText=[
+'亲爱的李钰婷：',
+'黑夜的明亮是月光的铺洒，房内的温暖是幸运的降临。',
+'不知这封信何时能被你看到，也许是白天，又或是凌晨，这些都不重要，我的目的是能让你看到便心满意足。在这个人们期待的圣诞节，有礼物，有爱人，但在一个家中，最意料之外的惊喜，或许是收到一个天使——新生儿。',
+'伴随着大家都会听的《十二月的奇迹》，你出生于这个世界。生日快乐！李钰婷，也是最好的十二月的奇迹。',
+'回想起我们认识的时间，并不长久，也并不轰轰烈烈，只是普通到不能再普通的一天。我依稀记得你当时的模样，很安静。本以为我们不会有什么水花，最多是同学之间的三言两语、简单问候，但又偏偏不是这样的发展。',
+'那时候班主任告诉我，新转来了一个和我很像的女生，我很纳闷，也很烦躁。其实我并不喜欢被别人说和谁像，因为每个人都是独一无二的。直到慢慢和你接触下来，我发现我们真的很像。发自内心地承认，有种找到知己的感觉，真是神奇啊！',
+'这封信也有一个小巧思，是带着去年跨年的弥补送达的。那时候我和你之间似乎还没有什么特殊的意义，所以迟迟无法动笔，怕过于格式化显得僵硬，索性直接不写了。',
+'所以这封信，是迟来的弥补。',
+'这一年，我们的关系发生了微妙的变化。我开始对你敞开心扉，开始信任你。我想，这就是缘分的神奇。',
+'我曾因为内耗向上天许愿过，赐予我一份值得依靠的友谊。于是，它悄悄递给我一根线，我看不见，也摸不着，却能感知到它的存在。被指引到线的那头，就是你的身边。',
+'很感谢你的出现，也感谢你的陪伴。你是我拨开雾霾、苦苦寻觅后找到的冷空气。',
+'看到这里，你有没有想起我们谈话的场景？可能是笑着的。你的脸上时常带着微笑，我并没有见过你的泪水，希望那是作为交换顺利的筹码。',
+'谢谢你成为了我的朋友。',
+'祝你圣诞节快乐，祝承载着幸运来到这个世界的你，第十七年生日快乐！'
+];
+
+function openLetter(){
+ const box=document.getElementById('letter');
+ if(box.classList.contains('show'))return;
+ box.classList.add('show');
+ document.querySelector('.envelope').style.opacity='.3';
+ const content=document.getElementById('letterContent');
+ letterText.forEach(t=>{
+ let p=document.createElement('p');
+ p.textContent=t;
+ content.appendChild(p);
+ });
+}
+
+// 礼物清单
+function reveal(el,text){
+ document.getElementById('revealText').innerText=text;
+}
+
+// 烟花
+function fireworks(){
+ for(let i=0;i<45;i++){
+ let e=document.createElement('div');
+ e.innerText=['✨','🎆','⭐','💜','🎉'][Math.floor(Math.random()*5)];
+ e.style.position='fixed';
+ e.style.left=Math.random()*100+'vw';
+ e.style.top=Math.random()*100+'vh';
+ e.style.fontSize=(15+Math.random()*25)+'px';
+ e.style.pointerEvents='none';
+ e.style.zIndex=100;
+ document.body.appendChild(e);
+ setTimeout(()=>e.remove(),2200);
+ }
+}
+</script>
+</body>
+</html>
