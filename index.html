@@ -3,307 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
 <title>A Christmas Miracle | Lil Plum</title>
-
 <style>
+:root{--night:#071426;--gold:#e8c98a;--cream:#fff4df;--red:#a92e48;--plum:#9b78b7}
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#071426;
- color:#fff8e9;
- font-family:Georgia,"Times New Roman",serif;
- overflow-x:hidden;
-}
-button{cursor:pointer;font-family:inherit}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:20}
-.snowflake{
- position:fixed;top:-20px;color:white;
- animation:fall linear infinite;opacity:.8;
-}
-@keyframes fall{
- to{transform:translateY(110vh) translateX(30px)}
-}
-section{
- min-height:100vh;
- padding:80px 20px;
- display:none;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- text-align:center;
- position:relative;
- overflow:hidden;
-}
-section.active{display:flex}
-h1{font-size:clamp(38px,7vw,76px);margin:15px}
-h2{font-size:clamp(28px,5vw,46px)}
-p{line-height:2;max-width:650px;font-size:17px}
-.subtitle{
- color:#e6c68b;letter-spacing:5px;
- font-size:12px;text-transform:uppercase
-}
-.gold{color:#e8c47e}
-.btn{
- background:#a52c42;color:white;border:1px solid #e7bd7b;
- padding:15px 32px;border-radius:30px;
- margin:12px;font-size:15px;
- transition:.3s;
-}
-.btn:hover{transform:scale(1.06);background:#c54a5d}
-.glow{
- text-shadow:0 0 20px #e8c47e,0 0 50px #a52c42
-}
-.card{
- background:rgba(255,255,255,.07);
- border:1px solid rgba(231,195,130,.4);
- border-radius:20px;padding:30px;
- max-width:650px;width:100%;
- backdrop-filter:blur(12px);
-}
-.tree{
- font-size:100px;cursor:pointer;
- filter:drop-shadow(0 0 20px #d9b76c);
- transition:.3s;
-}
-.tree:hover{transform:scale(1.08)}
-.lights{font-size:28px;letter-spacing:10px;margin:15px}
-.gift{
- font-size:75px;cursor:pointer;
- animation:bounce 2s infinite;
-}
-@keyframes bounce{
- 50%{transform:translateY(-12px)}
-}
-.cake{font-size:110px;margin:20px}
-.flame{
- display:inline-block;
- font-size:35px;
- animation:flicker .5s infinite alternate;
-}
-@keyframes flicker{
- from{transform:scale(.9);opacity:.8}
- to{transform:scale(1.1);opacity:1}
-}
-.envelope{
- width:260px;height:170px;
- background:#f1e4c9;
- position:relative;
- margin:40px auto;
- border-radius:5px;
- cursor:pointer;
- box-shadow:0 10px 40px #0008;
-}
-.envelope:before{
- content:"";
- position:absolute;top:0;left:0;
- border-left:130px solid transparent;
- border-right:130px solid transparent;
- border-top:100px solid #d7c29e;
- z-index:2;
-}
-.seal{
- position:absolute;z-index:3;
- top:75px;left:105px;
- background:#713b83;color:#fff;
- width:50px;height:50px;border-radius:50%;
- display:grid;place-items:center;
- font-size:23px;
-}
-.envelope-text{
- position:absolute;bottom:20px;width:100%;
- color:#735d49;font-size:15px;
-}
-.letter{
- display:none;
- background:#fff8e9;color:#44352d;
- max-width:720px;width:95%;
- padding:35px 30px;
- margin:20px auto;
- text-align:left;
- line-height:2.1;
- border:8px double #d9c69f;
- border-radius:4px;
- box-shadow:0 15px 50px #0008;
-}
-.letter.show{display:block;animation:appear 1s}
-@keyframes appear{
- from{opacity:0;transform:translateY(30px)}
- to{opacity:1;transform:translateY(0)}
-}
-.letter h2{text-align:center;font-size:24px}
-.letter p{font-family:Georgia,serif;font-size:15px}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 15%,#172b49 0%,#071426 58%,#030914 100%);color:var(--cream);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+button{font:inherit}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.72;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(180deg)}}
+section{min-height:100svh;padding:76px 20px 64px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;isolation:isolate}
+section.active{display:flex;animation:fadeIn .8s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(42px,8vw,82px);line-height:1.05;margin:18px 0}
+h2{font-size:clamp(27px,5vw,45px);margin:14px 0}
+p{font-size:16px;line-height:2;max-width:680px}
+.subtitle{color:var(--gold);letter-spacing:5px;text-transform:uppercase;font:11px/1.8 Arial,sans-serif}
+.gold{color:var(--gold)}
+.glow{text-shadow:0 0 16px #e8c98a88,0 0 48px #a92e4870}
+.btn{border:1px solid #d9b879;background:linear-gradient(135deg,#9f2943,#6e1e3a);color:#fff7e9;border-radius:999px;padding:13px 27px;margin:12px 6px;cursor:pointer;box-shadow:0 8px 28px #0005;transition:transform .25s,filter .25s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.18)}
+.card{width:min(680px,94vw);padding:25px 28px;border:1px solid #d9b87966;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 18px 55px #0004;backdrop-filter:blur(8px)}
+.tree-stage{width:min(680px,96vw);height:min(64vh,540px);min-height:350px;position:relative;margin:4px auto 0}
+#treeCanvas{width:100%;height:100%;display:block}
+.tree-caption{position:absolute;bottom:12px;left:0;right:0;color:#e8c98a88;font:10px Arial,sans-serif;letter-spacing:4px;pointer-events:none}
+.star-aura{position:absolute;top:8%;left:50%;width:180px;height:180px;transform:translateX(-50%);background:#f5d99518;border-radius:50%;filter:blur(35px);pointer-events:none}
+.tree-instruction{margin:0 0 6px;color:#d8c69e}
+.cake-scene{height:330px;width:min(440px,94vw);position:relative;display:grid;place-items:center;perspective:900px;margin:5px auto 0}
+.cake-wrap{position:relative;width:280px;height:240px;transform-style:preserve-3d;transform:rotateX(7deg);filter:drop-shadow(0 25px 20px #0007)}
+.plate{position:absolute;bottom:12px;left:10px;width:260px;height:35px;border-radius:50%;background:linear-gradient(#fff4df,#c9a978 55%,#806448);box-shadow:0 12px 20px #0007;transform:rotateX(65deg)}
+.cake-layer{position:absolute;left:32px;width:216px;border-radius:50%/18%;background:linear-gradient(90deg,#8b3151,#e8b5b3 18%,#fff0df 48%,#d18b9b 80%,#713048);box-shadow:inset 0 -12px 0 #6f304b55,0 10px 16px #0004}
+.layer-bottom{height:78px;bottom:39px}
+.layer-top{height:68px;bottom:102px;left:48px;width:184px;background:linear-gradient(90deg,#9a4562,#ffe5dc 35%,#fff7e9 65%,#b96d83)}
+.icing{position:absolute;left:48px;bottom:145px;width:184px;height:32px;border-radius:50%;background:linear-gradient(180deg,#fffdf3,#f2d6d0);box-shadow:0 7px 8px #8c4d5b55}
+.drip{position:absolute;top:17px;width:15px;height:28px;border-radius:0 0 12px 12px;background:#f8e8dd}
+.drip:nth-child(1){left:28px;height:22px}.drip:nth-child(2){left:67px;height:31px}.drip:nth-child(3){left:119px;height:25px}.drip:nth-child(4){left:153px;height:19px}
+.berry{position:absolute;bottom:166px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffd6dc,#9d244b 70%);box-shadow:0 2px 4px #542033}
+.berry.b1{left:95px}.berry.b2{left:132px;bottom:174px}.berry.b3{left:166px}
+.candle{position:absolute;z-index:4;bottom:173px;left:132px;width:12px;height:53px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff3df 0 7px,#b53b56 7px 13px);box-shadow:inset -3px 0 3px #773044}
+.flame{position:absolute;left:130px;bottom:222px;width:16px;height:25px;border-radius:55% 55% 55% 0;transform:rotate(45deg);background:radial-gradient(circle at 65% 65%,#fff9ce 0 18%,#ffc34f 42%,#f36a30 75%);filter:drop-shadow(0 0 10px #ffb347);animation:flicker .65s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes flicker{to{scale:.86 1.13;filter:drop-shadow(0 0 16px #ffd36c)}}
+.cake-scene.blown .flame{display:none}
+.cake-scene.blown:after{content:"";position:absolute;top:42px;left:53%;width:30px;height:40px;border:2px solid #d7d7d7;border-color:#ddd transparent transparent;border-radius:50%;opacity:.6;transform:rotate(30deg)}
+.gift-scene{height:330px;width:min(440px,94vw);display:grid;place-items:center;perspective:900px}
+.gift-box{position:relative;width:190px;height:150px;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-22deg);cursor:pointer;animation:giftFloat 3.2s ease-in-out infinite}
+@keyframes giftFloat{50%{translate:0 -12px}}
+.box-front{position:absolute;bottom:0;left:0;width:190px;height:125px;background:linear-gradient(100deg,#8e1f3b,#c63c56 48%,#78182f);transform:translateZ(24px);box-shadow:inset 0 -12px 20px #4b1028}
+.box-side{position:absolute;bottom:0;right:-48px;width:48px;height:125px;background:linear-gradient(90deg,#74162e,#4e1026);transform:rotateY(90deg) translateZ(24px);transform-origin:left}
+.box-top{position:absolute;top:-1px;left:-8px;width:206px;height:35px;background:linear-gradient(#edb75f,#b77b38);transform:translateZ(25px);box-shadow:0 8px 12px #0005}
+.ribbon-v{position:absolute;z-index:2;left:79px;bottom:0;width:31px;height:150px;background:linear-gradient(90deg,#f9df9d,#c28b44,#f8dfa0);transform:translateZ(26px)}
+.ribbon-h{position:absolute;z-index:3;left:0;bottom:56px;width:190px;height:25px;background:linear-gradient(#f8dda0,#bd8846);transform:translateZ(27px)}
+.bow{position:absolute;z-index:5;top:-35px;left:65px;width:62px;height:38px;border:10px solid #f1d18b;border-radius:70% 15% 70% 15%;transform:rotate(22deg);filter:drop-shadow(0 3px 3px #0005)}
+.bow:after{content:"";position:absolute;width:62px;height:38px;border:10px solid #f1d18b;border-radius:15% 70% 15% 70%;left:22px;top:-4px;transform:rotate(-45deg)}
+.gift-box.open .box-top{animation:lidOpen .8s forwards}
+@keyframes lidOpen{to{transform:translate3d(-12px,-90px,75px) rotateX(-35deg)}}
+.gift-spark{position:absolute;inset:20% 10%;opacity:0;pointer-events:none}
+.gift-box.open .gift-spark{opacity:1;animation:sparkRise 1.2s ease-out forwards}
+@keyframes sparkRise{from{transform:scale(.3);filter:blur(4px)}to{transform:scale(1.5);filter:blur(0);opacity:0}}
+.envelope{width:270px;height:175px;position:relative;margin:28px auto;background:linear-gradient(145deg,#f5e7c9,#d7bd91);border-radius:7px;box-shadow:0 18px 40px #0007;cursor:pointer;overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#c5a77a 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#d9c29a 50%) right/50% 100% no-repeat;z-index:2}
+.envelope:after{content:"";position:absolute;left:0;top:0;border-left:135px solid transparent;border-right:135px solid transparent;border-top:100px solid #e5d1aa;filter:drop-shadow(0 3px 2px #9c8058);z-index:3;transform-origin:top;transition:transform .8s}
+.envelope.open:after{transform:rotateX(180deg);z-index:0}
+.seal{position:absolute;z-index:4;top:69px;left:108px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#c99bce,#75437d 70%);color:white;box-shadow:0 4px 12px #56334f;font-size:23px}
+.envelope-label{position:absolute;bottom:18px;left:0;right:0;color:#715b43;z-index:4;font-size:14px}
+.letter{display:none;width:min(720px,94vw);padding:30px 28px;background:#fff8e9;color:#493a32;text-align:left;border:8px double #d9c69f;box-shadow:0 20px 60px #0008;line-height:2.1}
+.letter.show{display:block;animation:letterIn .9s ease both}
+@keyframes letterIn{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:none}}
+.letter h2{text-align:center;font-size:24px;color:#75517c}
+.letter p{font-size:15px;max-width:none;line-height:2.05}
 .letter .sign{text-align:right;color:#80518a}
-.list-item{
- padding:20px;margin:15px 0;
- border-bottom:1px solid #b99b6b;
- cursor:pointer;
-}
-.list-item:hover{color:#e9c477}
-#message{
- font-size:clamp(22px,4vw,38px);
- color:#f2d18e;line-height:1.8;
-}
-footer{color:#b9a88b;font-size:12px;margin-top:35px}
+.list-item{padding:17px 8px;border-bottom:1px solid #b99b6b;cursor:pointer;transition:color .2s}
+.list-item:hover{color:var(--gold)}
+#revealText{min-height:60px;color:var(--gold)}
+#message{font-size:clamp(22px,4vw,38px);color:#f2d18e;line-height:1.8}
+footer{font:11px Arial,sans-serif;color:#b9a88b;margin-top:25px;letter-spacing:2px}
+@media(max-width:520px){section{padding:55px 15px}.tree-stage{min-height:320px;height:48vh}.cake-wrap{scale:.88}.cake-scene{height:290px}.gift-box{scale:.85}.letter{padding:22px 18px}.letter p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
+<div id="snow" aria-hidden="true"></div>
 
-<div id="snow"></div>
-
-<!-- 01 开场 -->
 <section id="s1" class="active">
- <div class="subtitle">December 25 · A Magical Night</div>
- <h1 class="glow">A Christmas<br>Miracle</h1>
- <p>On this special night, Santa has prepared something different.</p >
- <div class="gift" onclick="go(2)">🎁</div>
- <p class="gold">A gift is waiting for you, Lil Plum.</p >
- <button class="btn" onclick="go(2)">Open Your Christmas Gift ✨</button>
+  <div class="subtitle">December 25 · A Magical Night</div>
+  <h1 class="glow">A Christmas<br>Miracle</h1>
+  <p>On this special night, Santa has prepared something different.</p>
+  <div class="gift-scene" style="height:220px">
+    <div class="gift-box" onclick="go(2)" aria-label="打开礼物">
+      <div class="box-side"></div><div class="box-front"></div><div class="box-top"></div>
+      <div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div>
+    </div>
+  </div>
+  <p class="gold">A gift is waiting for you, Lil Plum.</p>
+  <button class="btn" onclick="go(2)">Open Your Christmas Gift ✨</button>
 </section>
 
-<!-- 02 圣诞老人来信 -->
 <section id="s2">
- <div class="subtitle">A Letter From Santa</div>
- <h2>Dear Lil Plum,</h2>
- <div class="card">
- <p>
-Every Christmas, I travel around the world,
-bringing gifts to everyone.</p >
- <p>
-But this year, I have a very special gift.
-It is not wrapped in paper, nor tied with a ribbon.
- </p >
- <p class="gold">
-It is someone who makes this world a little warmer.
- </p >
- <p>And that someone is YOU.</p >
- </div>
- <button class="btn" onclick="go(3)">Continue the Magic →</button>
+  <div class="subtitle">A Letter From Santa</div><h2>Dear Lil Plum,</h2>
+  <div class="card">
+    <p>Every Christmas, I travel around the world, bringing gifts to everyone.</p>
+    <p>But this year, I have a very special gift. It is not wrapped in paper, nor tied with a ribbon.</p>
+    <p class="gold">It is someone who makes this world a little warmer.</p>
+    <p>And that someone is YOU.</p>
+  </div>
+  <button class="btn" onclick="go(3)">Continue the Magic →</button>
 </section>
 
-<!-- 03 圣诞树 -->
 <section id="s3">
- <div class="subtitle">The Christmas Tree</div>
- <h2>Light Up Your Christmas</h2>
- <p>Tap the tree and let the magic begin.</p >
- <div class="tree" onclick="lightTree()">🎄</div>
- <div class="lights" id="lights">⚫ ⚫ ⚫ ⚫ ⚫</div>
- <p id="treeText" class="gold">A little light for a special person.</p >
- <button class="btn" onclick="go(4)">Next Surprise →</button>
+  <div class="subtitle">The Christmas Tree</div><h2>Watch a Miracle Appear</h2>
+  <p class="tree-instruction">数不清的星光，正在为你汇聚。</p>
+  <div class="tree-stage"><div class="star-aura"></div><canvas id="treeCanvas"></canvas><div class="tree-caption">A LITTLE UNIVERSE, JUST FOR YOU</div></div>
+  <p id="treeText" class="gold">The universe is gathering a little wonder...</p>
+  <button class="btn" onclick="restartTree()">让圣诞树重新诞生 ✦</button>
+  <button class="btn" onclick="go(4)">Next Surprise →</button>
 </section>
 
-<!-- 04 蛋糕 -->
 <section id="s4">
- <div class="subtitle">Happy Birthday</div>
- <h2>For Li Yuting</h2>
- <div class="cake">🎂</div>
- <div id="flame" class="flame">🕯️</div>
- <p class="gold">Make a wish, Lil Plum.</p >
- <button class="btn" onclick="toggleCandle()">Light / Blow Out ✨</button>
- <p id="cakeText">May every wish find its way to you.</p >
- <button class="btn" onclick="go(5)">Next Surprise →</button>
+  <div class="subtitle">Happy Birthday</div><h2>For Li Yuting</h2>
+  <p class="gold">A little cake, made of starlight and sweetness.</p>
+  <div class="cake-scene" id="cakeScene">
+    <div class="cake-wrap">
+      <div class="plate"></div><div class="cake-layer layer-bottom"></div><div class="cake-layer layer-top"></div>
+      <div class="icing"><i class="drip"></i><i class="drip"></i><i class="drip"></i><i class="drip"></i></div>
+      <i class="berry b1"></i><i class="berry b2"></i><i class="berry b3"></i>
+      <div class="candle"></div><div class="flame"></div>
+    </div>
+  </div>
+  <p id="cakeText">Make a wish, Lil Plum. Then tap to blow out the candle.</p>
+  <button class="btn" onclick="toggleCandle()">吹灭 / 重新点燃蜡烛 ✨</button>
+  <button class="btn" onclick="go(5)">Next Surprise →</button>
 </section>
 
-<!-- 05 生日信 -->
 <section id="s5">
- <div class="subtitle">A Letter Just For You</div>
- <h2>To My Dear Lil Plum</h2>
- <p>A little letter, written with love.</p >
-
- <div class="envelope" onclick="openLetter()">
- <div class="seal">🍑</div>
- <div class="envelope-text">To My Dear Li Yuting</div>
- </div>
-
- <p class="gold">Click the seal to open your letter.</p >
-
- <div class="letter" id="letter">
- <h2>To My Dear Li Yuting</h2>
- <div id="letterContent"></div>
- <p class="sign">With Love ♡</p >
- </div>
-
- <button class="btn" onclick="go(6)">Continue →</button>
+  <div class="subtitle">A Letter Just For You</div><h2>To My Dear Lil Plum</h2>
+  <p>A little letter, written with love.</p>
+  <div class="envelope" id="envelope" onclick="openLetter()"><div class="seal">♡</div><div class="envelope-label">To My Dear Li Yuting</div></div>
+  <p class="gold">Click the seal to open your letter.</p>
+  <div class="letter" id="letter"><h2>To My Dear Li Yuting</h2><div id="letterContent"></div><p class="sign">With Love ♡</p></div>
+  <button class="btn" onclick="go(6)">Continue →</button>
 </section>
 
-<!-- 06 礼物清单 -->
 <section id="s6">
- <div class="subtitle">Santa's Special List</div>
- <h2>Three Precious Gifts</h2>
- <div class="card">
-  <div class="list-item" onclick="reveal(this,'To her parents: Thank you for bringing such a wonderful soul into this world. ❤️')">
-   🎁 To Her Parents
+  <div class="subtitle">Santa's Special List</div><h2>Three Precious Gifts</h2>
+  <div class="card">
+    <div class="list-item" onclick="reveal(this,'To her parents: Thank you for bringing such a wonderful soul into this world. ❤️')">🎁 To Her Parents</div>
+    <div class="list-item" onclick="reveal(this,'To her friends: Thank you for sharing laughter, memories and beautiful moments with her. 💌')">🎁 To Her Friends</div>
+    <div class="list-item" onclick="reveal(this,'To the world: May it always be a little brighter because she is here. 🌎')">🎁 To The World</div>
   </div>
-  <div class="list-item" onclick="reveal(this,'To her friends: Thank you for sharing laughter, memories and beautiful moments with her. 💌')">
-   🎁 To Her Friends
+  <p id="revealText">点开每一份礼物，看看圣诞老人想说什么。</p>
+  <div class="gift-scene">
+    <div class="gift-box" id="finalGift" onclick="openGift()">
+      <div class="box-side"></div><div class="box-front"></div><div class="box-top"></div>
+      <div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div>
+      <div class="gift-spark">✦ ✧ ✨ ✧ ✦</div>
+    </div>
   </div>
-  <div class="list-item" onclick="reveal(this,'To the world: May it always be a little brighter because she is here. 🌎')">
-   🎁 To The World
-  </div>
- </div>
- <p id="revealText" class="gold"></p >
- <button class="btn" onclick="go(7)">The Final Gift →</button>
+  <p id="giftText" class="gold">还有一份礼物，正在等你打开。</p>
+  <button class="btn" onclick="go(7)">The Final Gift →</button>
 </section>
 
-<!-- 07 最终祝福 -->
 <section id="s7">
- <div class="subtitle">December's Miracle</div>
- <h1 class="glow">Happy Birthday</h1>
- <h2 class="gold">Lil Plum ♡</h2>
- <div style="font-size:85px">🎄🎂🎁</div>
- <p id="message">
-The world is brighter<br>
-because you're in it.
- </p >
- <button class="btn" onclick="fireworks()">✨ Celebrate!</button>
- <p class="gold">祝李钰婷十七岁生日快乐！</p >
- <footer>Made with love, especially for Lil Plum.</footer>
+  <div class="subtitle">December's Miracle</div><h1 class="glow">Happy Birthday</h1><h2 class="gold">Lil Plum ♡</h2>
+  <div class="gift-scene" style="height:190px"><div class="gift-box" onclick="fireworks()"><div class="box-side"></div><div class="box-front"></div><div class="box-top"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div></div></div>
+  <p id="message">The world is brighter<br>because you're in it.</p>
+  <button class="btn" onclick="fireworks()">✨ Celebrate!</button>
+  <p class="gold">祝李钰婷十七岁生日快乐！</p>
+  <footer>MADE WITH LOVE, ESPECIALLY FOR LIL PLUM.</footer>
 </section>
 
 <script>
-// 飘雪
 const snow=document.getElementById('snow');
-for(let i=0;i<65;i++){
- let f=document.createElement('div');
- f.className='snowflake';
- f.innerHTML='❄';
- f.style.left=Math.random()*100+'%';
- f.style.animationDuration=(5+Math.random()*9)+'s';
- f.style.animationDelay=Math.random()*8+'s';
- f.style.fontSize=(8+Math.random()*13)+'px';
- snow.appendChild(f);
-}
-
-// 页面切换
-function go(n){
- document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
- document.getElementById('s'+n).classList.add('active');
- window.scrollTo(0,0);
-}
-
-// 圣诞树
-let treeCount=0;
-function lightTree(){
- treeCount++;
- let lights=document.getElementById('lights');
- lights.innerHTML=Array.from({length:5},(_,i)=>
- i<Math.min(treeCount,5)?'✨':'⚫').join(' ');
- if(treeCount>=5){
- document.getElementById('treeText').innerText=
- 'The Christmas tree is shining just for you, Lil Plum! 💜';
- }
-}
-
-// 蜡烛
+for(let i=0;i<24;i++){const f=document.createElement('span');f.className='flake';f.textContent='✧';f.style.left=Math.random()*100+'%';f.style.fontSize=(7+Math.random()*9)+'px';f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+function go(n){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(n===3)startTree()}
 let candleOn=true;
-function toggleCandle(){
- candleOn=!candleOn;
- document.getElementById('flame').innerText=candleOn?'🕯️':'💨';
- document.getElementById('cakeText').innerText=
- candleOn?'Your candle is glowing again!':'May all your wishes come true. ♡';
-}
-
-// 生日信
+function toggleCandle(){candleOn=!candleOn;document.getElementById('cakeScene').classList.toggle('blown',!candleOn);document.getElementById('cakeText').textContent=candleOn?'Your candle is glowing again! Make another wish.':'May all your wishes come true. ♡'}
 const letterText=[
 '亲爱的李钰婷：',
 '黑夜的明亮是月光的铺洒，房内的温暖是幸运的降临。',
@@ -320,40 +195,27 @@ const letterText=[
 '谢谢你成为了我的朋友。',
 '祝你圣诞节快乐，祝承载着幸运来到这个世界的你，第十七年生日快乐！'
 ];
+let letterOpened=false;
+function openLetter(){if(letterOpened)return;letterOpened=true;document.getElementById('envelope').classList.add('open');const box=document.getElementById('letterContent');letterText.forEach(t=>{const p=document.createElement('p');p.textContent=t;box.appendChild(p)});setTimeout(()=>document.getElementById('letter').classList.add('show'),500)}
+function reveal(el,text){document.getElementById('revealText').textContent=text}
+function openGift(){const g=document.getElementById('finalGift');g.classList.toggle('open');document.getElementById('giftText').textContent=g.classList.contains('open')?'A little universe of happiness, made just for you. ✨':'还有一份礼物，正在等你打开。'}
+function fireworks(){for(let i=0;i<36;i++){const e=document.createElement('span');e.textContent=['✦','✧','✨','★'][Math.floor(Math.random()*4)];e.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${Math.random()*80+5}vh;color:${['#f5d58c','#f3a7b8','#c7b1ed','#fff'][i%4]};font-size:${12+Math.random()*22}px;pointer-events:none;z-index:30;transition:transform 1.5s,opacity 1.5s`;document.body.appendChild(e);requestAnimationFrame(()=>{e.style.transform=`translate(${(Math.random()-.5)*180}px,${(Math.random()-.5)*180}px) scale(.2)`;e.style.opacity='0'});setTimeout(()=>e.remove(),1600)}}
 
-function openLetter(){
- const box=document.getElementById('letter');
- if(box.classList.contains('show'))return;
- box.classList.add('show');
- document.querySelector('.envelope').style.opacity='.3';
- const content=document.getElementById('letterContent');
- letterText.forEach(t=>{
- let p=document.createElement('p');
- p.textContent=t;
- content.appendChild(p);
- });
+const canvas=document.getElementById('treeCanvas'),ctx=canvas.getContext('2d');
+let particles=[],treeStarted=false,treeStartTime=0,lastFrame=0,raf=0;
+function resizeTree(){const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);makeParticles()}
+function makeParticles(){const w=canvas.clientWidth,h=canvas.clientHeight;particles=[];const count=360;for(let i=0;i<count;i++){const y=.14+Math.random()*.69;const half=(y-.12)*.36;const x=.5+(Math.random()*2-1)*half;const targetX=x*w,targetY=y*h;const radius=1.1+Math.random()*2.1;particles.push({x:Math.random()*w,y:Math.random()*h,tx:targetX,ty:targetY,r:radius,phase:Math.random()*6.28,hue:Math.random()<.18?'gold':Math.random()<.5?'blue':'green',delay:Math.random()*.75})}}
+function startTree(){if(!canvas.width)resizeTree();if(!treeStarted){treeStarted=true;treeStartTime=performance.now();animateTree()}}
+function restartTree(){treeStarted=true;treeStartTime=performance.now();particles.forEach(p=>{p.x=Math.random()*canvas.clientWidth;p.y=Math.random()*canvas.clientHeight});document.getElementById('treeText').textContent='The universe is gathering a little wonder...';if(!raf)animateTree()}
+function animateTree(now=performance.now()){raf=requestAnimationFrame(animateTree);if(now-lastFrame<33)return;lastFrame=now;if(!document.getElementById('s3').classList.contains('active'))return;const w=canvas.clientWidth,h=canvas.clientHeight,t=Math.min(1,(now-treeStartTime)/3200);ctx.clearRect(0,0,w,h);
+ctx.save();ctx.shadowBlur=18;ctx.shadowColor='#e9c77b';ctx.fillStyle='#f3d995';ctx.beginPath();ctx.arc(w*.5,h*.105,3+Math.sin(now/280)*1.3,0,Math.PI*2);ctx.fill();ctx.restore();
+particles.forEach((p,i)=>{const ease=Math.max(0,Math.min(1,(t-p.delay*.35)/.75));const e=ease*ease*(3-2*ease);const drift=Math.sin(now/900+p.phase)*4*(1-e);p.x+=(p.tx+drift-p.x)*(.018+e*.075);p.y+=(p.ty-p.y)*(.018+e*.075);const twinkle=.65+.35*Math.sin(now/360+p.phase);ctx.beginPath();ctx.arc(p.x,p.y,p.r*twinkle,0,Math.PI*2);ctx.fillStyle=p.hue==='gold'?'rgba(255,218,139,.95)':p.hue==='blue'?'rgba(160,205,255,.85)':'rgba(97,190,139,.88)';ctx.shadowBlur=p.hue==='gold'?12:5;ctx.shadowColor=ctx.fillStyle;ctx.fill()});
+ctx.shadowBlur=0;
+if(t>.98){document.getElementById('treeText').textContent='A Christmas tree, born from a thousand little stars. ✨';drawTreeStar(w*.5,h*.105)}
+function drawTreeStar(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle='#fff3bd';ctx.shadowColor='#ffe5a0';ctx.shadowBlur=22;ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?5:12;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore()}
 }
-
-// 礼物清单
-function reveal(el,text){
- document.getElementById('revealText').innerText=text;
-}
-
-// 烟花
-function fireworks(){
- for(let i=0;i<45;i++){
- let e=document.createElement('div');
- e.innerText=['✨','🎆','⭐','💜','🎉'][Math.floor(Math.random()*5)];
- e.style.position='fixed';
- e.style.left=Math.random()*100+'vw';
- e.style.top=Math.random()*100+'vh';
- e.style.fontSize=(15+Math.random()*25)+'px';
- e.style.pointerEvents='none';
- e.style.zIndex=100;
- document.body.appendChild(e);
- setTimeout(()=>e.remove(),2200);
- }
-}
+window.addEventListener('resize',()=>{if(document.getElementById('s3').classList.contains('active'))resizeTree()});
+resizeTree();
 </script>
 </body>
 </html>
